@@ -1,0 +1,1197 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Norwalk Fireworks Spectacular 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700&family=Space+Grotesk:wght=400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #f3f4f6;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        /* Custom glow effects */
+        .glow-red {
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+        }
+        .glow-blue {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.25);
+        }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(253, 224, 71, 0.4);
+        }
+        /* Firework Simulator Styling */
+        #canvas-container {
+            position: relative;
+            background: radial-gradient(circle at bottom, #111827, #030712);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Header Alert / Sticky Announcement -->
+    <div class="bg-gradient-to-r from-red-600 via-blue-700 to-indigo-900 text-white text-center py-2.5 px-4 text-sm font-semibold tracking-wide relative z-50 shadow-md">
+        <span class="inline-flex items-center gap-2">
+            <span class="animate-pulse flex h-2 w-2 rounded-full bg-yellow-300"></span>
+            🇺🇸 Norwalk's Big Event is TOMORROW, July 3rd, 2026! Free Admission!
+        </span>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-40 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo/Brand -->
+                <a href="#" class="flex items-center gap-3">
+                    <svg class="w-8 h-8 text-red-500 fill-current animate-bounce" viewBox="0 0 24 24">
+                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                    </svg>
+                    <span class="font-display font-bold text-xl tracking-wider bg-gradient-to-r from-red-400 via-white to-blue-400 bg-clip-text text-transparent">NORWALK CELEBRATES</span>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+                    <a href="#event-details" class="text-slate-300 hover:text-white transition-colors">Event Info</a>
+                    <a href="#schedule" class="text-slate-300 hover:text-white transition-colors">Schedule</a>
+                    <a href="#simulator" class="text-slate-300 hover:text-white transition-colors">Sky Simulator</a>
+                    <a href="#stands-section" class="text-slate-300 hover:text-white transition-colors">Fundraiser Stands</a>
+                    <a href="#shuttle-info" class="text-slate-300 hover:text-white transition-colors">Parking & Shuttles</a>
+                    <a href="#safety" class="text-slate-300 hover:text-white transition-colors">Local Safety</a>
+                    <a href="#simulator" class="bg-red-600 hover:bg-red-500 text-white px-4 py-2 rounded-lg font-bold transition-all transform hover:scale-105 shadow-md shadow-red-900/30">
+                        Launch Fireworks!
+                    </a>
+                </div>
+
+                <!-- Mobile Navigation Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white focus:outline-none" aria-label="Toggle menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-950 border-b border-slate-800 transition-all duration-300">
+            <div class="px-2 pt-2 pb-4 space-y-1 sm:px-3 text-center">
+                <a href="#event-details" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-slate-900 hover:text-white">Event Info</a>
+                <a href="#schedule" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-slate-900 hover:text-white">Schedule</a>
+                <a href="#simulator" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-slate-900 hover:text-white">Sky Simulator</a>
+                <a href="#stands-section" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-slate-900 hover:text-white">Fundraiser Stands</a>
+                <a href="#shuttle-info" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-slate-900 hover:text-white">Parking & Shuttles</a>
+                <a href="#safety" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-slate-900 hover:text-white">Safety Laws</a>
+                <a href="#simulator" class="block mt-4 bg-red-600 hover:bg-red-500 text-white px-4 py-2.5 rounded-lg font-bold">Launch Fireworks!</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Animated Canvas BG Background & Real-Time Countdown -->
+    <header class="relative overflow-hidden bg-slate-950 py-20 lg:py-32 border-b border-slate-900">
+        <!-- Interactive starry sparkler background effect (SVG patterns for visual richness) -->
+        <div class="absolute inset-0 opacity-20 pointer-events-none">
+            <div class="absolute top-10 left-10 w-4 h-4 bg-yellow-400 rounded-full animate-ping"></div>
+            <div class="absolute top-1/3 right-20 w-3 h-3 bg-blue-400 rounded-full animate-pulse"></div>
+            <div class="absolute bottom-1/4 left-1/4 w-5 h-5 bg-red-500 rounded-full animate-ping" style="animation-delay: 1.5s;"></div>
+            <div class="absolute bottom-10 right-1/3 w-3 h-3 bg-white rounded-full animate-pulse" style="animation-delay: 0.8s;"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <!-- Badges -->
+            <div class="inline-flex items-center gap-2 bg-slate-900 border border-slate-800 text-slate-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-6 tracking-wide shadow-inner">
+                <span class="text-red-500">📍</span> Holifield Park, Norwalk CA
+                <span class="h-1.5 w-1.5 bg-slate-500 rounded-full"></span>
+                <span class="text-yellow-400 font-bold">FREE ENTRY</span>
+            </div>
+
+            <!-- Big Energetic Hero Heading -->
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6">
+                <span class="block bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">Norwalk's Grand 4th</span>
+                <span class="block bg-gradient-to-r from-red-500 via-yellow-400 to-blue-500 bg-clip-text text-transparent text-glow font-extrabold">Independence Festival</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-lg sm:text-xl text-slate-400 mb-10 font-light leading-relaxed">
+                Experience the highlight of the summer! Tomorrow, join the Norwalk community at <span class="text-white font-medium">Holifield Park</span> for incredible live performances, local gourmet food trucks, and an unmatched 9:00 PM fireworks extravaganza.
+            </p>
+
+            <!-- Buttons -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-16">
+                <a href="#event-details" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white rounded-xl font-bold tracking-wide transition-all transform hover:scale-105 glow-red shadow-lg text-center">
+                    🗓️ Plan Your Visit
+                </a>
+                <a href="#simulator" class="w-full sm:w-auto px-8 py-4 bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 hover:border-slate-500 rounded-xl font-bold tracking-wide transition-all text-center">
+                    🎆 Try the Firework Simulator
+                </a>
+            </div>
+
+            <!-- COUNTDOWN TIMER SECTION -->
+            <div class="bg-slate-900/60 backdrop-blur-md border border-slate-800 rounded-2xl p-6 sm:p-8 max-w-4xl mx-auto glow-blue">
+                <h3 class="text-slate-400 font-display text-sm font-semibold tracking-widest uppercase mb-4">Countdown to Fireworks Launch</h3>
+                <div class="grid grid-cols-4 gap-2 sm:gap-4 text-center max-w-lg mx-auto">
+                    <div class="bg-slate-950/70 p-3 sm:p-4 rounded-xl border border-slate-800">
+                        <span id="days" class="block text-2xl sm:text-4xl font-extrabold text-blue-400 font-display">00</span>
+                        <span class="text-xs text-slate-500 uppercase tracking-widest font-medium">Days</span>
+                    </div>
+                    <div class="bg-slate-950/70 p-3 sm:p-4 rounded-xl border border-slate-850">
+                        <span id="hours" class="block text-2xl sm:text-4xl font-extrabold text-white font-display">00</span>
+                        <span class="text-xs text-slate-500 uppercase tracking-widest font-medium">Hours</span>
+                    </div>
+                    <div class="bg-slate-950/70 p-3 sm:p-4 rounded-xl border border-slate-800">
+                        <span id="minutes" class="block text-2xl sm:text-4xl font-extrabold text-red-400 font-display">00</span>
+                        <span class="text-xs text-slate-500 uppercase tracking-widest font-medium">Mins</span>
+                    </div>
+                    <div class="bg-slate-950/70 p-3 sm:p-4 rounded-xl border border-slate-800">
+                        <span id="seconds" class="block text-2xl sm:text-4xl font-extrabold text-yellow-400 font-display">00</span>
+                        <span class="text-xs text-slate-500 uppercase tracking-widest font-medium">Secs</span>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500 mt-4 italic font-medium">
+                    *Show scheduled to begin exactly at <span class="text-yellow-400">9:00 PM PDT</span> on Friday, July 3rd, 2026.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Quick Stat Cards / Overview -->
+    <section id="event-details" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Card 1: Time & Date -->
+            <div class="bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all flex flex-col justify-between">
+                <div>
+                    <div class="bg-red-500/10 p-3 rounded-lg w-fit text-red-500 mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">When is the Event?</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Mark your calendars! The Norwalk fireworks show traditionally happens on July 3rd rather than the 4th, giving you a jumpstart on your celebrations!
+                    </p>
+                </div>
+                <div class="border-t border-slate-800 pt-4 mt-4">
+                    <p class="text-white font-semibold">Friday, July 3, 2026</p>
+                    <p class="text-xs text-slate-500">Festival Gates open at 3:00 PM PST</p>
+                </div>
+            </div>
+
+            <!-- Card 2: Location & Coordinates -->
+            <div class="bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all flex flex-col justify-between">
+                <div>
+                    <div class="bg-blue-500/10 p-3 rounded-lg w-fit text-blue-500 mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">Where is it Held?</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        The spectacular is hosted at <strong class="text-slate-200">Holifield Park</strong>, providing spacious field viewing, perfect acoustics, and amazing sunset vistas over Norwalk.
+                    </p>
+                </div>
+                <div class="border-t border-slate-800 pt-4 mt-4">
+                    <p class="text-white font-semibold">Holifield Park</p>
+                    <p class="text-xs text-blue-400">12500 Excelsior Dr, Norwalk, CA 90650</p>
+                </div>
+            </div>
+
+            <!-- Card 3: Free Admission Rules -->
+            <div class="bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all flex flex-col justify-between">
+                <div>
+                    <div class="bg-yellow-500/10 p-3 rounded-lg w-fit text-yellow-400 mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"></path></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">Gate Access & Fees</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        This is an open public community celebration! Entrance to the lawn, kid zone, and music stages is 100% free of charge. Blankets and low chairs are welcome.
+                    </p>
+                </div>
+                <div class="border-t border-slate-800 pt-4 mt-4">
+                    <p class="text-white font-semibold">Admission is FREE</p>
+                    <p class="text-xs text-slate-500">Food truck menu items priced individually</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Event Schedule Timeline -->
+    <section id="schedule" class="py-16 bg-slate-950 border-t border-b border-slate-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold font-display text-white tracking-tight">July 3rd Event Schedule</h2>
+                <p class="text-slate-400 mt-2">Plan your perfect day from afternoon fun to the nighttime sky display</p>
+            </div>
+
+            <!-- Interactive Timeline Tabs/Buttons to expand descriptions -->
+            <div class="space-y-4">
+                <!-- Timeline Item 1 -->
+                <div class="bg-slate-900/50 border border-slate-850 rounded-xl p-5 hover:border-slate-700 transition-all cursor-pointer timeline-card group" onclick="toggleTimeline(1)">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                        <div class="flex items-center gap-4">
+                            <span class="text-slate-500 font-display text-sm font-semibold tracking-wider w-24">3:00 PM</span>
+                            <span class="h-2.5 w-2.5 rounded-full bg-blue-500 group-hover:scale-125 transition-transform"></span>
+                            <h4 class="font-display font-bold text-lg text-white group-hover:text-blue-400 transition-colors">Gates Open & Festivities Begin</h4>
+                        </div>
+                        <span class="text-xs font-semibold bg-blue-500/10 text-blue-400 px-3 py-1 rounded-full border border-blue-500/20">All Ages</span>
+                    </div>
+                    <p id="timeline-desc-1" class="text-slate-400 text-sm mt-3 ml-0 sm:ml-28 max-h-0 overflow-hidden transition-all duration-300">
+                        Come grab your spot early on the grass! Food truck alley fires up with over 15 local specialty trucks, safety information boots, community groups, and local artisan craft vendor booths open to the public.
+                    </p>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="bg-slate-900/50 border border-slate-850 rounded-xl p-5 hover:border-slate-700 transition-all cursor-pointer timeline-card group" onclick="toggleTimeline(2)">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                        <div class="flex items-center gap-4">
+                            <span class="text-slate-500 font-display text-sm font-semibold tracking-wider w-24">4:00 PM</span>
+                            <span class="h-2.5 w-2.5 rounded-full bg-yellow-500 group-hover:scale-125 transition-transform"></span>
+                            <h4 class="font-display font-bold text-lg text-white group-hover:text-yellow-400 transition-colors">Kid Zone & Foam Party Active</h4>
+                        </div>
+                        <span class="text-xs font-semibold bg-yellow-500/10 text-yellow-400 px-3 py-1 rounded-full border border-yellow-500/20">Family Favorite</span>
+                    </div>
+                    <p id="timeline-desc-2" class="text-slate-400 text-sm mt-3 ml-0 sm:ml-28 max-h-0 overflow-hidden transition-all duration-300">
+                        Bring the little ones to Norwalk's favorite: The interactive Foam Zone, premium inflatable slides, face-painting stations, and carnival-style field games to keep children entertained all afternoon.
+                    </p>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="bg-slate-900/50 border border-slate-850 rounded-xl p-5 hover:border-slate-700 transition-all cursor-pointer timeline-card group" onclick="toggleTimeline(3)">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                        <div class="flex items-center gap-4">
+                            <span class="text-slate-500 font-display text-sm font-semibold tracking-wider w-24">6:00 PM</span>
+                            <span class="h-2.5 w-2.5 rounded-full bg-red-500 group-hover:scale-125 transition-transform"></span>
+                            <h4 class="font-display font-bold text-lg text-white group-hover:text-red-400 transition-colors">Live Concert on Main Stage</h4>
+                        </div>
+                        <span class="text-xs font-semibold bg-red-500/10 text-red-400 px-3 py-1 rounded-full border border-red-500/20">Live Music</span>
+                    </div>
+                    <p id="timeline-desc-3" class="text-slate-400 text-sm mt-3 ml-0 sm:ml-28 max-h-0 overflow-hidden transition-all duration-300">
+                        Get up and dance or listen from your picnic spot! Our headliner band takes the main stage performing patriotic tunes, rock classics, and favorite current hits to build high-energy festive spirits.
+                    </p>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="bg-slate-900/50 border border-slate-850 rounded-xl p-5 hover:border-slate-700 transition-all cursor-pointer timeline-card group" onclick="toggleTimeline(4)">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                        <div class="flex items-center gap-4">
+                            <span class="text-slate-500 font-display text-sm font-semibold tracking-wider w-24">9:00 PM</span>
+                            <span class="h-2.5 w-2.5 rounded-full bg-purple-500 group-hover:scale-125 transition-transform"></span>
+                            <h4 class="font-display font-bold text-lg text-white group-hover:text-purple-400 transition-colors">The Fireworks Spectacular</h4>
+                        </div>
+                        <span class="text-xs font-semibold bg-purple-500/10 text-purple-400 px-3 py-1 rounded-full border border-purple-500/20">Grand Finale</span>
+                    </div>
+                    <p id="timeline-desc-4" class="text-slate-400 text-sm mt-3 ml-0 sm:ml-28 max-h-0 overflow-hidden transition-all duration-300">
+                        The moment everyone has been waiting for! Turn your eyes to the sky above Holifield Park for a phenomenal 25-minute, synchronized pyrotechnic display of beautiful light, color, and thunderous booms!
+                    </p>
+                </div>
+            </div>
+            <p class="text-slate-500 text-xs text-center mt-6">💡 Click/tap any schedule item to expand detailed descriptions.</p>
+        </div>
+    </section>
+
+    <!-- Interactive Canvas Firework Sky Simulator Section -->
+    <section id="simulator" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl sm:text-4xl font-bold font-display text-white">Interactive Sky Simulator</h2>
+            <p class="text-slate-400 mt-2 max-w-xl mx-auto">Can't wait until tomorrow? Build, customize, and launch your own digital fireworks on our interactive celebration canvas below!</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- Simulator Controls -->
+            <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <h3 class="font-display font-bold text-lg text-white border-b border-slate-850 pb-3 mb-4 flex items-center gap-2">
+                        <span>🎛️</span> Launch Controls
+                    </h3>
+
+                    <!-- Color Picker -->
+                    <div class="mb-6">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Burst Color</label>
+                        <div class="grid grid-cols-5 gap-2" id="color-selectors">
+                            <button onclick="setSimColor('red')" class="w-full h-8 rounded-lg bg-red-500 border-2 border-white ring-2 ring-red-500/50 scale-110 flex items-center justify-center text-xs" data-color="red"></button>
+                            <button onclick="setSimColor('gold')" class="w-full h-8 rounded-lg bg-yellow-400 border-2 border-transparent hover:scale-105 flex items-center justify-center text-xs" data-color="gold"></button>
+                            <button onclick="setSimColor('blue')" class="w-full h-8 rounded-lg bg-blue-500 border-2 border-transparent hover:scale-105 flex items-center justify-center text-xs" data-color="blue"></button>
+                            <button onclick="setSimColor('green')" class="w-full h-8 rounded-lg bg-emerald-500 border-2 border-transparent hover:scale-105 flex items-center justify-center text-xs" data-color="green"></button>
+                            <button onclick="setSimColor('rainbow')" class="w-full h-8 rounded-lg bg-gradient-to-tr from-red-500 via-yellow-400 to-blue-500 border-2 border-transparent hover:scale-105 flex items-center justify-center text-xs" data-color="rainbow">🌈</button>
+                        </div>
+                    </div>
+
+                    <!-- Shape Picker -->
+                    <div class="mb-6">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Burst Shape Style</label>
+                        <select id="sim-shape" class="w-full bg-slate-950 border border-slate-800 text-slate-300 rounded-lg p-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="classic">Classic Sphere (Standard)</option>
+                            <option value="willow">Willow (Drooping Sparklers)</option>
+                            <option value="starburst">Double Ring Bloom</option>
+                            <option value="sparkler">Super Crackle Sparkler</option>
+                        </select>
+                    </div>
+
+                    <!-- Density (Particle Count) slider -->
+                    <div class="mb-6">
+                        <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                            <span>Burst Density</span>
+                            <span id="density-val" class="text-yellow-400">Normal</span>
+                        </div>
+                        <input type="range" id="sim-density" min="50" max="150" value="90" step="10" class="w-full accent-blue-500 bg-slate-950 border border-slate-800 rounded-lg h-2" oninput="updateDensityText(this.value)">
+                    </div>
+                </div>
+
+                <!-- Instructions helper & Quick Actions -->
+                <div class="space-y-4 pt-4 border-t border-slate-850">
+                    <button onclick="launchRandomFirework()" class="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-sm transition-all shadow-md active:scale-95">
+                        🚀 Random Launch
+                    </button>
+                    <p class="text-xs text-slate-500 text-center leading-relaxed">
+                        👉 Click or tap anywhere directly inside the black night sky box to deploy!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Canvas Display Panel -->
+            <div class="lg:col-span-3 bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-inner flex flex-col relative" id="canvas-container">
+                <!-- Helper Overlay -->
+                <div class="absolute inset-x-0 top-4 text-center pointer-events-none select-none z-10">
+                    <p class="text-slate-400/80 text-xs tracking-widest uppercase font-semibold">TAP / CLICK INSIDE THE SKY BOX</p>
+                </div>
+
+                <canvas id="firework-canvas" class="w-full h-80 sm:h-96 lg:h-[450px] cursor-crosshair block"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Local Community Fundraising Firework Stands -->
+    <section id="stands-section" class="py-16 bg-slate-950 border-t border-b border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <div class="inline-block bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider mb-3">Shop Local • Support Our Town</div>
+                <h2 class="text-3xl sm:text-4xl font-bold font-display text-white">Norwalk Non-Profit Firework Stands</h2>
+                <p class="text-slate-400 mt-2 max-w-2xl mx-auto">
+                    Buy your legal "Safe & Sane" fireworks directly from community-led stands! 100% of proceeds go to youth sports, educational programs, and local community aid clubs right here in Norwalk.
+                </p>
+            </div>
+
+            <!-- Cause Filtering Navigation -->
+            <div class="flex flex-wrap justify-center items-center gap-2 mb-10" id="stand-filters">
+                <button onclick="filterStands('all')" class="stand-filter-btn px-4 py-2 text-xs font-bold uppercase rounded-lg border bg-blue-600 border-blue-500 text-white transition-all">All Causes</button>
+                <button onclick="filterStands('education')" class="stand-filter-btn px-4 py-2 text-xs font-bold uppercase rounded-lg border bg-slate-900 border-slate-800 text-slate-400 hover:text-white transition-all">Education</button>
+                <button onclick="filterStands('sports')" class="stand-filter-btn px-4 py-2 text-xs font-bold uppercase rounded-lg border bg-slate-900 border-slate-800 text-slate-400 hover:text-white transition-all">Youth Sports</button>
+                <button onclick="filterStands('community')" class="stand-filter-btn px-4 py-2 text-xs font-bold uppercase rounded-lg border bg-slate-900 border-slate-800 text-slate-400 hover:text-white transition-all">Community Aid</button>
+            </div>
+
+            <!-- Stands Display Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="stands-grid">
+                <!-- Stand 1 (PTA!) -->
+                <div class="stand-card bg-slate-900/60 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-blue-500/50 transition-all duration-300" data-cause="education">
+                    <div>
+                        <div class="flex justify-between items-start gap-2 mb-4">
+                            <span class="text-xs bg-emerald-500/10 text-emerald-400 font-bold px-2.5 py-1 rounded-full border border-emerald-500/20 uppercase">Education</span>
+                            <span class="text-2xl">🐬</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Lampton Elementary PTA Stand</h3>
+                        <p class="text-xs text-slate-400 mb-4 leading-relaxed">
+                            Raising funds for educational assemblies, reading program materials, interactive classroom technology, and school bus costs for local student field trips.
+                        </p>
+                    </div>
+                    <div class="space-y-3 pt-4 border-t border-slate-850 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500 uppercase tracking-wider font-semibold text-[10px]">⏰ Hours:</span>
+                            <span class="text-slate-200 font-medium">9:00 AM – 9:30 PM (Daily)</span>
+                        </div>
+                        <div class="flex justify-between items-start gap-4">
+                            <span class="text-slate-500 uppercase tracking-wider font-semibold text-[10px] whitespace-nowrap">📍 Location:</span>
+                            <span class="text-slate-300 text-right font-medium">Lampton Elementary Lot<br><span class="text-[10px] text-slate-500">14716 Spruce St, Norwalk</span></span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-2">
+                            <button onclick="copyStandAddress('14716 Spruce St, Norwalk, CA 90650', 'copy-btn-1')" id="copy-btn-1" class="w-full py-2 bg-slate-950 border border-slate-800 text-slate-300 hover:text-white rounded-lg font-semibold text-[11px] transition-all flex items-center justify-center gap-1">
+                                📋 Copy Address
+                            </button>
+                            <a href="https://www.lamptonpta.org" target="_blank" rel="noopener" class="w-full py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-semibold text-[11px] text-center transition-all flex items-center justify-center gap-1">
+                                🔗 Visit Website
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stand 2 -->
+                <div class="stand-card bg-slate-900/60 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-blue-500/50 transition-all duration-300" data-cause="sports">
+                    <div>
+                        <div class="flex justify-between items-start gap-2 mb-4">
+                            <span class="text-xs bg-blue-500/10 text-blue-400 font-bold px-2.5 py-1 rounded-full border border-blue-500/20 uppercase">Youth Sports</span>
+                            <span class="text-2xl">⚾</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Norwalk High Athletics Boosters</h3>
+                        <p class="text-xs text-slate-400 mb-4 leading-relaxed">
+                            Fundraising to replace worn team uniforms, purchase safety equipment, and sponsor travel expenses for Norwalk High School's varsity athletic teams.
+                        </p>
+                    </div>
+                    <div class="space-y-3 pt-4 border-t border-slate-850 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500 uppercase tracking-wider font-semibold text-[10px]">⏰ Hours:</span>
+                            <span class="text-slate-200 font-medium">10:00 AM – 10:00 PM (Daily)</span>
+                        </div>
+                        <div class="flex justify-between items-start gap-4">
+                            <span class="text-slate-500 uppercase tracking-wider font-semibold text-[10px] whitespace-nowrap">📍 Location:</span>
+                            <span class="text-slate-300 text-right font-medium">Norwalk Town Square Lot<br><span class="text-[10px] text-slate-500">11633 The Plaza, Norwalk</span></span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-2">
+                            <button onclick="copyStandAddress('11633 The Plaza, Norwalk, CA 90650', 'copy-btn-2')" id="copy-btn-2" class="w-full py-2 bg-slate-950 border border-slate-800 text-slate-300 hover:text-white rounded-lg font-semibold text-[11px] transition-all flex items-center justify-center gap-1">
+                                📋 Copy Address
+                            </button>
+                            <a href="https://www.norwalklancersathletics.org" target="_blank" rel="noopener" class="w-full py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-semibold text-[11px] text-center transition-all flex items-center justify-center gap-1">
+                                🔗 Visit Website
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stand 3 -->
+                <div class="stand-card bg-slate-900/60 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-blue-500/50 transition-all duration-300" data-cause="community">
+                    <div>
+                        <div class="flex justify-between items-start gap-2 mb-4">
+                            <span class="text-xs bg-purple-500/10 text-purple-400 font-bold px-2.5 py-1 rounded-full border border-purple-500/20 uppercase">Community Aid</span>
+                            <span class="text-2xl">🦁</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Norwalk Lions Club Stand</h3>
+                        <p class="text-xs text-slate-400 mb-4 leading-relaxed">
+                            Funding vital local community services including family vision screening, senior center lunch programs, and high school leadership scholarships.
+                        </p>
+                    </div>
+                    <div class="space-y-3 pt-4 border-t border-slate-850 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500 uppercase tracking-wider font-semibold text-[10px]">⏰ Hours:</span>
+                            <span class="text-slate-200 font-medium">9:00 AM – 9:00 PM (Daily)</span>
+                        </div>
+                        <div class="flex justify-between items-start gap-4">
+                            <span class="text-slate-500 uppercase tracking-wider font-semibold text-[10px] whitespace-nowrap">📍 Location:</span>
+                            <span class="text-slate-300 text-right font-medium">AMC Movie Theater Lot<br><span class="text-[10px] text-slate-500">12300 Civic Center Dr, Norwalk</span></span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-2">
+                            <button onclick="copyStandAddress('12300 Civic Center Dr, Norwalk, CA 90650', 'copy-btn-3')" id="copy-btn-3" class="w-full py-2 bg-slate-950 border border-slate-800 text-slate-300 hover:text-white rounded-lg font-semibold text-[11px] transition-all flex items-center justify-center gap-1">
+                                📋 Copy Address
+                            </button>
+                            <a href="https://www.norwalklionsclub.org" target="_blank" rel="noopener" class="w-full py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-semibold text-[11px] text-center transition-all flex items-center justify-center gap-1">
+                                🔗 Visit Website
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Parking & Free Shuttle Options Section -->
+    <section id="shuttle-info" class="py-16 bg-gradient-to-b from-slate-950 to-slate-900 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left Details/Tabs -->
+                <div>
+                    <h2 class="text-3xl sm:text-4xl font-bold font-display text-white mb-4">Parking & Free Shuttle Routes</h2>
+                    <p class="text-slate-400 leading-relaxed mb-6">
+                        Since on-site parking at Holifield Park fills up extremely early, the City of Norwalk provides <strong class="text-white">FREE express shuttle services</strong> running back and forth every 15–20 minutes. Avoid the traffic and ride comfortably!
+                    </p>
+
+                    <!-- Interactive Tabs for Locations -->
+                    <div class="space-y-4" id="shuttle-tabs">
+                        <!-- Location 1 -->
+                        <div onclick="selectShuttleTab(1)" class="shuttle-tab-item p-4 rounded-xl border bg-slate-900 hover:border-slate-700 transition-all cursor-pointer border-blue-500 ring-1 ring-blue-500/20" id="shuttle-tab-1">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-display font-bold text-white text-base">Route A: Norwalk City Hall</h4>
+                                <span class="text-xs bg-blue-500/15 text-blue-400 font-semibold px-2 py-0.5 rounded-full border border-blue-500/20">Fastest</span>
+                            </div>
+                            <p class="text-slate-400 text-xs mt-2">
+                                Free designated safe-lot parking. Buses loop continuously to Holifield Park starting at 2:30 PM.
+                            </p>
+                            <p class="text-blue-400 text-xs font-medium mt-1">📍 12700 Norwalk Blvd, Norwalk, CA 90650</p>
+                        </div>
+
+                        <!-- Location 2 -->
+                        <div onclick="selectShuttleTab(2)" class="shuttle-tab-item p-4 rounded-xl border bg-slate-900/65 border-slate-800 hover:border-slate-700 transition-all cursor-pointer" id="shuttle-tab-2">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-display font-bold text-slate-300 text-base">Route B: Waite Middle School</h4>
+                                <span class="text-xs bg-slate-800 text-slate-400 font-semibold px-2 py-0.5 rounded-full">Secondary Lot</span>
+                            </div>
+                            <p class="text-slate-400 text-xs mt-2">
+                                Best option for residents coming from the south side of town. Plenty of open suburban lots.
+                            </p>
+                            <p class="text-blue-400 text-xs font-medium mt-1">📍 14320 Norwalk Blvd, Norwalk, CA 90650</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Simulated Shuttle Map / Diagram Card -->
+                <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 lg:p-8 glow-blue relative overflow-hidden">
+                    <!-- Subtle Tech Hex Pattern BG -->
+                    <div class="absolute inset-0 opacity-10 pointer-events-none">
+                        <svg class="w-full h-full text-slate-300" fill="currentColor" viewBox="0 0 100 100">
+                            <pattern id="hex" width="20" height="20" patternUnits="userSpaceOnUse">
+                                <polygon points="10,0 20,5 20,15 10,20 0,15 0,5" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                            </pattern>
+                            <rect width="100%" height="100%" fill="url(#hex)"/>
+                        </svg>
+                    </div>
+
+                    <!-- Mini Transit Route Visualization Simulator -->
+                    <h3 class="font-display font-bold text-lg text-white mb-4 flex items-center gap-2">
+                        <span class="text-green-500">🗺️</span> Interactive Shuttle Transit Status
+                    </h3>
+
+                    <!-- Visual Shuttle Path Map simulation -->
+                    <div class="bg-slate-950 rounded-xl p-4 border border-slate-850 space-y-4">
+                        <div class="flex justify-between items-center text-xs text-slate-500 border-b border-slate-850 pb-2">
+                            <span>ACTIVE DEPOT</span>
+                            <span id="route-label" class="text-blue-400 font-bold tracking-wider">ROUTE A: CITY HALL DEPOT</span>
+                        </div>
+
+                        <!-- Mini map graphic simulation -->
+                        <div class="h-44 relative bg-slate-950 rounded-lg flex items-center justify-between px-4 sm:px-12 border border-slate-900">
+                            <!-- Terminal Point 1 -->
+                            <div class="text-center relative z-10 flex flex-col items-center">
+                                <div class="w-10 h-10 rounded-full bg-slate-900 border-2 border-blue-500 flex items-center justify-center text-sm" id="map-depot-node">🏛️</div>
+                                <span class="text-[10px] text-slate-400 mt-1 font-semibold" id="map-depot-text">City Hall</span>
+                            </div>
+
+                            <!-- Animated Road and Shuttle -->
+                            <div class="absolute left-1/4 right-1/4 h-1 bg-slate-800 rounded">
+                                <div id="shuttle-bus-icon" class="absolute -top-4 w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-xs text-white shadow-md animate-pulse" style="left: 0%; transition: left 1s ease-in-out;">🚌</div>
+                            </div>
+
+                            <!-- Terminal Point 2 (Festival site) -->
+                            <div class="text-center relative z-10 flex flex-col items-center">
+                                <div class="w-10 h-10 rounded-full bg-slate-900 border-2 border-red-500 flex items-center justify-center text-sm animate-pulse">🌳</div>
+                                <span class="text-[10px] text-slate-400 mt-1 font-semibold">Holifield Park</span>
+                            </div>
+                        </div>
+
+                        <!-- Stats tracker -->
+                        <div class="grid grid-cols-2 gap-4 text-center text-xs mt-2">
+                            <div class="bg-slate-900/50 p-2.5 rounded-lg">
+                                <span class="block text-slate-500 uppercase tracking-widest text-[9px] mb-0.5">Average Bus Wait</span>
+                                <span class="font-bold text-white text-sm" id="stat-wait-time">15 Minutes</span>
+                            </div>
+                            <div class="bg-slate-900/50 p-2.5 rounded-lg">
+                                <span class="block text-slate-500 uppercase tracking-widest text-[9px] mb-0.5">Shuttle Service Ends</span>
+                                <span class="font-bold text-red-400 text-sm">10:30 PM PST</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Norwalk "Safe & Sane" Interactive Laws Checker Section -->
+    <section id="safety" class="py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-900">
+        <div class="bg-gradient-to-br from-red-950/20 via-slate-950 to-blue-950/20 border border-slate-850 rounded-2xl p-8 shadow-2xl relative">
+            <div class="text-center mb-8">
+                <div class="inline-block bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider mb-3">Community Safety Hub</div>
+                <h2 class="text-2xl sm:text-3xl font-bold font-display text-white">Norwalk Firework Regulations</h2>
+                <p class="text-slate-400 text-sm mt-1 max-w-xl mx-auto">Only legally purchased "Safe and Sane" fireworks are permitted within Norwalk city limits, and *only* from July 1 through July 4 between 10:00 AM and 10:00 PM.</p>
+            </div>
+
+            <!-- Gamified Interactive Checker / Quiz Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                <div class="bg-slate-900/60 p-5 rounded-xl border border-slate-850">
+                    <h3 class="font-display font-semibold text-white mb-3 text-sm tracking-wider uppercase">🔍 Interactive Legality Tester</h3>
+                    <p class="text-xs text-slate-400 mb-4">Select any standard firework below to immediately test if it complies with Norwalk's Safe & Sane Municipal Laws.</p>
+                    
+                    <div class="space-y-2">
+                        <button onclick="testSafetyItem('sparklers')" class="w-full text-left p-3 rounded-lg bg-slate-950 border border-slate-800 hover:border-blue-500/50 text-xs transition-colors flex items-center justify-between text-slate-300">
+                            <span>✨ Standard Handheld Sparklers</span>
+                            <span class="text-slate-500">Test &rarr;</span>
+                        </button>
+                        <button onclick="testSafetyItem('mortars')" class="w-full text-left p-3 rounded-lg bg-slate-950 border border-slate-800 hover:border-blue-500/50 text-xs transition-colors flex items-center justify-between text-slate-300">
+                            <span>💣 Aerial Mortars & Artillery Shells</span>
+                            <span class="text-slate-500">Test &rarr;</span>
+                        </button>
+                        <button onclick="testSafetyItem('fountains')" class="w-full text-left p-3 rounded-lg bg-slate-950 border border-slate-800 hover:border-blue-500/50 text-xs transition-colors flex items-center justify-between text-slate-300">
+                            <span>🌋 Ground Sparkling Fountains</span>
+                            <span class="text-slate-500">Test &rarr;</span>
+                        </button>
+                        <button onclick="testSafetyItem('roman')" class="w-full text-left p-3 rounded-lg bg-slate-950 border border-slate-800 hover:border-blue-500/50 text-xs transition-colors flex items-center justify-between text-slate-300">
+                            <span>🚀 Roman Candles & Sky Rockets</span>
+                            <span class="text-slate-500">Test &rarr;</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live legality feedback box -->
+                <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-850 flex flex-col justify-between" id="safety-feedback-box">
+                    <div class="text-center py-6">
+                        <div class="text-4xl mb-3">📋</div>
+                        <h4 class="font-display font-bold text-slate-300 text-sm uppercase tracking-wider mb-2">Awaiting Selection</h4>
+                        <p class="text-xs text-slate-400 max-w-xs mx-auto leading-relaxed">
+                            Click one of the fireworks on the left to review city ordinances, potential fines, and safe handling procedures.
+                        </p>
+                    </div>
+                    <div class="border-t border-slate-850 pt-3 text-[10px] text-slate-500 text-center uppercase tracking-wider">
+                        Safety is priority #1 in Norwalk
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Event Newsletter / Event Alert Sign Up -->
+    <section class="py-16 max-w-md mx-auto px-4 sm:px-6">
+        <div class="text-center mb-6">
+            <h3 class="font-display font-bold text-xl text-white">Subscribe to Event Alerts</h3>
+            <p class="text-xs text-slate-400 mt-1">Get immediate updates on shuttle status changes, weather delays, and traffic notices direct to your device.</p>
+        </div>
+        <form onsubmit="handleAlertSubscription(event)" class="space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2">
+                <input type="email" required placeholder="Enter your email address" class="w-full px-4 py-3 bg-slate-900 border border-slate-800 text-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button type="submit" class="w-full sm:w-auto px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-sm transition-all shadow-md active:scale-95 whitespace-nowrap">
+                    Join Alert List
+                </button>
+            </div>
+            <div id="subscription-status" class="text-xs text-center font-medium"></div>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-12 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex items-center justify-center gap-2">
+                <span class="font-display font-bold text-slate-400 tracking-wider">NORWALK CELEBRATES INDEPENDENCE 2026</span>
+            </div>
+            <p class="max-w-xl mx-auto leading-relaxed">
+                Disclaimer: This landing page is a community informational preview and interactive portal designed for Norwalk residents. Official festival guidelines, details, and schedules are managed by Norwalk city staff and parks division.
+            </p>
+            <div class="flex justify-center gap-6 text-[11px]">
+                <a href="#event-details" class="hover:text-white transition-colors">Event Details</a>
+                <a href="#shuttle-info" class="hover:text-white transition-colors">Route Info</a>
+                <a href="#safety" class="hover:text-white transition-colors">Rules & Safety</a>
+            </div>
+            <p class="pt-4 border-t border-slate-900">&copy; 2026 Norwalk Independent Hub. Handcrafted for our local community.</p>
+            
+            <!-- Custom Dual Branding Signatures -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-4 pt-4 border-t border-slate-900/60">
+                <p class="text-slate-400 font-semibold flex items-center justify-center gap-1.5 tracking-wide text-xs sm:text-sm">
+                    Build with <span class="text-yellow-400 animate-pulse text-base">💛</span> by Scanista
+                </p>
+                <span class="hidden sm:inline text-slate-700">|</span>
+                <p class="text-slate-400 font-semibold flex items-center justify-center gap-1.5 tracking-wide text-xs sm:text-sm">
+                    Community Partner: <span class="text-blue-400 font-bold">Lampton Elementary PTA</span> <span class="animate-bounce inline-block text-base">🐬</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+    <script>
+        // 1. Mobile Menu Toggle Controller
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close menu when tapping menu items
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Countdown Timer Controller
+        // Norwalk Fireworks start tomorrow, July 3rd, 2026 at 9:00 PM PDT
+        const targetDate = new Date("July 3, 2026 21:00:00 GMT-0700").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference < 0) {
+                document.getElementById('days').innerText = "00";
+                document.getElementById('hours').innerText = "00";
+                document.getElementById('minutes').innerText = "00";
+                document.getElementById('seconds').innerText = "00";
+                return;
+            }
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = String(days).padStart(2, '0');
+            document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+        }
+
+        // Run countdown initially and set intervals
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+
+        // 3. Interactive Schedule Timeline Accordion Toggle
+        function toggleTimeline(id) {
+            const desc = document.getElementById(`timeline-desc-${id}`);
+            const card = desc.parentElement;
+            
+            // Check if already open
+            const isOpen = desc.style.maxHeight && desc.style.maxHeight !== '0px';
+            
+            // Close all
+            for (let i = 1; i <= 4; i++) {
+                const item = document.getElementById(`timeline-desc-${i}`);
+                if (item) {
+                    item.style.maxHeight = '0px';
+                    item.parentElement.classList.remove('border-blue-500', 'border-yellow-500', 'border-red-500', 'border-purple-500');
+                    item.parentElement.classList.add('border-slate-850');
+                }
+            }
+
+            if (!isOpen) {
+                desc.style.maxHeight = '200px';
+                card.classList.remove('border-slate-850');
+                
+                // Color match based on timeline ID
+                if (id === 1) card.classList.add('border-blue-500');
+                if (id === 2) card.classList.add('border-yellow-500');
+                if (id === 3) card.classList.add('border-red-500');
+                if (id === 4) card.classList.add('border-purple-500');
+            }
+        }
+
+
+        // 4. Stand Section Filter Implementation
+        function filterStands(cause) {
+            // Update filter button styling
+            const filterBtns = document.querySelectorAll('.stand-filter-btn');
+            filterBtns.forEach(btn => {
+                btn.className = "stand-filter-btn px-4 py-2 text-xs font-bold uppercase rounded-lg border transition-all duration-200";
+                if(btn.getAttribute('onclick').includes(cause)) {
+                    btn.classList.add('bg-blue-600', 'border-blue-500', 'text-white');
+                } else {
+                    btn.classList.add('bg-slate-900', 'border-slate-800', 'text-slate-400', 'hover:text-white');
+                }
+            });
+
+            // Filter the stand cards in the grid
+            const cards = document.querySelectorAll('.stand-card');
+            cards.forEach(card => {
+                if (cause === 'all' || card.dataset.cause === cause) {
+                    card.classList.remove('hidden');
+                    // Add entry animation feel
+                    card.style.opacity = '0';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transition = 'opacity 0.25s ease-in-out';
+                    }, 50);
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+
+        // 5. Firework Stand Copy Address Helper function
+        function copyStandAddress(addressText, buttonId) {
+            const tempInput = document.createElement("input");
+            tempInput.value = addressText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999); // Safe viewport selection for mobile devices
+            try {
+                const successful = document.execCommand("copy");
+                const btn = document.getElementById(buttonId);
+                if (successful) {
+                    const originalText = btn.innerHTML;
+                    btn.innerHTML = "📋 Address Copied!";
+                    btn.classList.add("bg-emerald-600/30", "text-emerald-400", "border-emerald-500/40");
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.classList.remove("bg-emerald-600/30", "text-emerald-400", "border-emerald-500/40");
+                    }, 2200);
+                }
+            } catch (err) {
+                console.error("Iframe constraints blocked clipboard operation fallback.", err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+
+        // 6. Interactive Shuttle Map tab navigation controller
+        function selectShuttleTab(tabId) {
+            // Remove active style from all tabs
+            const tabs = document.querySelectorAll('.shuttle-tab-item');
+            tabs.forEach(tab => {
+                tab.classList.remove('border-blue-500', 'ring-1', 'ring-blue-500/20');
+                tab.classList.add('bg-slate-900/65', 'border-slate-800');
+                const h4 = tab.querySelector('h4');
+                if (h4) h4.classList.replace('text-white', 'text-slate-300');
+            });
+
+            // Set active state on target
+            const targetTab = document.getElementById(`shuttle-tab-${tabId}`);
+            targetTab.classList.add('border-blue-500', 'ring-1', 'ring-blue-500/20');
+            targetTab.classList.remove('bg-slate-900/65', 'border-slate-800');
+            const targetH4 = targetTab.querySelector('h4');
+            if (targetH4) targetH4.classList.replace('text-slate-300', 'text-white');
+
+            // Trigger Map visualization update
+            const bus = document.getElementById('shuttle-bus-icon');
+            const routeLabel = document.getElementById('route-label');
+            const depotNode = document.getElementById('map-depot-node');
+            const depotText = document.getElementById('map-depot-text');
+            const waitTime = document.getElementById('stat-wait-time');
+
+            // Trigger animation
+            bus.style.left = '50%';
+            setTimeout(() => {
+                bus.style.left = '0%';
+            }, 550);
+
+            if (tabId === 1) {
+                routeLabel.innerText = "ROUTE A: CITY HALL DEPOT";
+                depotNode.innerText = "🏛️";
+                depotText.innerText = "City Hall";
+                waitTime.innerText = "15 Minutes";
+            } else {
+                routeLabel.innerText = "ROUTE B: WAITE MIDDLE SCHOOL";
+                depotNode.innerText = "🏫";
+                depotText.innerText = "Waite MS";
+                waitTime.innerText = "20 Minutes";
+            }
+        }
+
+
+        // 7. Interactive Legality Safety Checker Handler
+        function testSafetyItem(type) {
+            const feedback = document.getElementById('safety-feedback-box');
+            let heading = '';
+            let content = '';
+            let statusBadge = '';
+            let emoji = '';
+
+            if (type === 'sparklers') {
+                emoji = '✨';
+                heading = "Handheld Sparklers";
+                statusBadge = `<span class="inline-block bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-bold px-2 py-0.5 rounded uppercase">LEGAL (SAFE & SANE)</span>`;
+                content = `Standard handheld wooden sparklers displaying the official State Fire Marshal "Safe and Sane" seal are completely legal to buy and use in Norwalk from July 1–4. 
+                <br/><br/>
+                <strong class="text-white">🚨 Caution Rule:</strong> Sparklers burn at 1,200 degrees Fahrenheit. Always keep a bucket of cool water nearby to safely drop hot spent rods!`;
+            } else if (type === 'mortars') {
+                emoji = '💣';
+                heading = "Aerial Mortars & Shells";
+                statusBadge = `<span class="inline-block bg-red-500/10 text-red-400 border border-red-500/20 text-[10px] font-bold px-2 py-0.5 rounded uppercase">STRICTLY ILLEGAL</span>`;
+                content = `Any pyrotechnic launcher, shell, or mortar block that explodes, travels in the air, or moves uncontrollably on the ground is highly illegal.
+                <br/><br/>
+                <strong class="text-white">💰 City Penalty:</strong> City of Norwalk enforces up to a $1,000 fine for possessing, sales, or discharging illegal aerial fireworks. Report anonymously by calling City dispatch.`;
+            } else if (type === 'fountains') {
+                emoji = '🌋';
+                heading = "Ground Fountains";
+                statusBadge = `<span class="inline-block bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-bold px-2 py-0.5 rounded uppercase">LEGAL (SAFE & SANE)</span>`;
+                content = `Standard ground multi-shot color sparkler fountains are 100% legal when purchased from licensed stands inside city limits between July 1st and July 4th.
+                <br/><br/>
+                <strong class="text-white">🚨 Safety Rule:</strong> Position fountains on hard flat concrete clear of overhead trees, residential structures, and dry brush.`;
+            } else if (type === 'roman') {
+                emoji = '🚀';
+                heading = "Roman Candles & Rockets";
+                statusBadge = `<span class="inline-block bg-red-500/10 text-red-400 border border-red-500/20 text-[10px] font-bold px-2 py-0.5 rounded uppercase">STRICTLY ILLEGAL</span>`;
+                content = `Bottle rockets, skyrockets, firecrackers, and Roman candles are not authorized. Doing so raises immense hazard risk for residential fires or severe finger burns.
+                <br/><br/>
+                <strong class="text-white">💡 Alternative:</strong> Leave the aerial fireworks to the certified professionals! Enjoy the huge display at Holifield Park entirely free!`;
+            }
+
+            feedback.innerHTML = `
+                <div>
+                    <div class="flex items-center gap-3 mb-3 border-b border-slate-850 pb-3">
+                        <span class="text-3xl">${emoji}</span>
+                        <div>
+                            <h4 class="font-display font-bold text-white text-base">${heading}</h4>
+                            <div class="mt-1">${statusBadge}</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">${content}</p>
+                </div>
+                <div class="border-t border-slate-850 pt-3 text-[10px] text-slate-500 text-center uppercase tracking-wider mt-4">
+                    Review and follow local safety laws 🇺🇸
+                </div>
+            `;
+        }
+
+
+        // 8. Alert Subscription Form Controller
+        function handleAlertSubscription(event) {
+            event.preventDefault();
+            const status = document.getElementById('subscription-status');
+            status.innerText = "⏳ Registering contact...";
+            status.className = "text-xs text-center font-medium text-slate-400 mt-2";
+
+            setTimeout(() => {
+                status.innerText = "✅ Success! You have joined the Norwalk Alert List. Welcome!";
+                status.className = "text-xs text-center font-medium text-emerald-400 mt-2";
+                event.target.reset();
+            }, 1000);
+        }
+
+
+        // ==========================================
+        // 9. FIREWORK SIMULATOR CANVAS ENGINE
+        // ==========================================
+        const canvas = document.getElementById('firework-canvas');
+        const ctx = canvas.getContext('2d');
+        const container = document.getElementById('canvas-container');
+
+        let particles = [];
+        let rockets = [];
+        let simColor = 'red';
+
+        // Palette definitions
+        const palettes = {
+            red: ['#f87171', '#ef4444', '#b91c1c', '#fca5a5', '#ffffff'],
+            gold: ['#fbbf24', '#f59e0b', '#d97706', '#fef3c7', '#ffffff'],
+            blue: ['#60a5fa', '#3b82f6', '#1d4ed8', '#93c5fd', '#ffffff'],
+            green: ['#34d399', '#10b981', '#047857', '#a7f3d0', '#ffffff'],
+            rainbow: ['#ef4444', '#f59e0b', '#3b82f6', '#10b981', '#8b5cf6', '#ec4899', '#ffffff']
+        };
+
+        // Resize canvas correctly maintaining aspect ratio & responsiveness
+        function resizeCanvas() {
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Control Panel Listeners
+        function setSimColor(color) {
+            simColor = color;
+            // update selected style
+            const buttons = document.querySelectorAll('#color-selectors button');
+            buttons.forEach(btn => {
+                if(btn.dataset.color === color) {
+                    btn.classList.add('border-white', 'ring-2', `ring-${color === 'rainbow' ? 'blue' : color}-500/50`, 'scale-110');
+                    btn.classList.remove('border-transparent', 'scale-105');
+                } else {
+                    btn.classList.remove('border-white', 'ring-2', 'ring-red-500/50', 'ring-gold-500/50', 'ring-blue-500/50', 'ring-green-500/50', 'ring-rainbow-500/50', 'scale-110');
+                    btn.classList.add('border-transparent');
+                }
+            });
+        }
+
+        // Density Label updater
+        function updateDensityText(val) {
+            const densityVal = document.getElementById('density-val');
+            if (val < 70) densityVal.innerText = "Low";
+            else if (val <= 110) densityVal.innerText = "Normal";
+            else densityVal.innerText = "Extreme";
+        }
+
+        // Particle Class
+        class Particle {
+            constructor(x, y, color, speedX, speedY, lifeMultiplier = 1) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.vx = speedX;
+                this.vy = speedY;
+                this.alpha = 1;
+                this.decay = (Math.random() * 0.015 + 0.008) * lifeMultiplier;
+                this.gravity = 0.08;
+                this.friction = 0.97;
+            }
+
+            update() {
+                this.vx *= this.friction;
+                this.vy *= this.friction;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, Math.random() * 1.5 + 1.2, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 6;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Rising Rocket Class
+        class Rocket {
+            constructor(startX, startY, targetX, targetY, color, shape, density) {
+                this.x = startX;
+                this.y = startY;
+                this.targetX = targetX;
+                this.targetY = targetY;
+                this.color = color;
+                this.shape = shape;
+                this.density = density;
+                
+                // Angle toward target
+                const dx = targetX - startX;
+                const dy = targetY - startY;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                const speed = 10;
+                this.vx = (dx / distance) * speed;
+                this.vy = (dy / distance) * speed;
+                this.alive = true;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Create rising trail sparks
+                if (Math.random() < 0.4) {
+                    particles.push(new Particle(this.x, this.y, '#94a3b8', (Math.random() - 0.5) * 1.5, Math.random() * 1, 2.5));
+                }
+
+                // Boom trigger check when height aligns
+                if (this.vy >= 0 || this.y <= this.targetY) {
+                    this.explode();
+                    this.alive = false;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                ctx.fillStyle = '#fef08a';
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = '#fbbf24';
+                ctx.fill();
+                ctx.restore();
+            }
+
+            explode() {
+                const particleCount = parseInt(this.density);
+                const colors = palettes[this.color];
+
+                if (this.shape === 'classic' || this.shape === 'willow') {
+                    const lifeMult = this.shape === 'willow' ? 0.6 : 1.0;
+                    for (let i = 0; i < particleCount; i++) {
+                        const angle = Math.random() * Math.PI * 2;
+                        const force = Math.random() * 6 + 1.5;
+                        const vx = Math.cos(angle) * force;
+                        const vy = Math.sin(angle) * force;
+                        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                        const p = new Particle(this.x, this.y, randomColor, vx, vy, lifeMult);
+                        
+                        // Add some gravity variance if willow
+                        if (this.shape === 'willow') {
+                            p.gravity = 0.12;
+                            p.friction = 0.98;
+                        }
+                        particles.push(p);
+                    }
+                } else if (this.shape === 'starburst') {
+                    // Create double rings
+                    for (let ring = 1; ring <= 2; ring++) {
+                        const forceFactor = ring === 1 ? 5 : 2.5;
+                        const count = ring === 1 ? particleCount * 0.6 : particleCount * 0.4;
+                        for (let i = 0; i < count; i++) {
+                            const angle = (i / count) * Math.PI * 2;
+                            const vx = Math.cos(angle) * forceFactor;
+                            const vy = Math.sin(angle) * forceFactor;
+                            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                            particles.push(new Particle(this.x, this.y, randomColor, vx, vy, 0.8));
+                        }
+                    }
+                } else if (this.shape === 'sparkler') {
+                    // Quick sharp sparks
+                    for (let i = 0; i < particleCount; i++) {
+                        const angle = Math.random() * Math.PI * 2;
+                        const force = Math.random() * 8 + 3;
+                        const vx = Math.cos(angle) * force;
+                        const vy = Math.sin(angle) * force;
+                        const p = new Particle(this.x, this.y, '#ffffff', vx, vy, 1.8);
+                        p.gravity = 0.03;
+                        particles.push(p);
+                    }
+                }
+            }
+        }
+
+        // Launch click/tap handler on canvas container
+        canvas.addEventListener('click', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const targetX = e.clientX - rect.left;
+            const targetY = e.clientY - rect.top;
+            
+            // Launch from bottom
+            const startX = targetX + (Math.random() * 40 - 20);
+            const startY = canvas.height;
+
+            const shape = document.getElementById('sim-shape').value;
+            const density = document.getElementById('sim-density').value;
+
+            rockets.push(new Rocket(startX, startY, targetX, targetY, simColor, shape, density));
+        });
+
+        // Trigger random automated launch
+        function launchRandomFirework() {
+            const rx = Math.random() * (canvas.width - 100) + 50;
+            const ry = Math.random() * (canvas.height / 2) + 50;
+            const startX = rx + (Math.random() * 60 - 30);
+            const startY = canvas.height;
+
+            const colors = Object.keys(palettes);
+            const randColor = colors[Math.floor(Math.random() * colors.length)];
+            const shapes = ['classic', 'willow', 'starburst', 'sparkler'];
+            const randShape = shapes[Math.floor(Math.random() * shapes.length)];
+            const density = document.getElementById('sim-density').value;
+
+            rockets.push(new Rocket(startX, startY, rx, ry, randColor, randShape, density));
+        }
+
+        // Physics Game Loop
+        function animateSimulator() {
+            // Semi-transparent overlay clear for tail/trail effect
+            ctx.fillStyle = 'rgba(11, 15, 25, 0.25)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Update & Draw Rockets
+            for (let i = rockets.length - 1; i >= 0; i--) {
+                const r = rockets[i];
+                r.update();
+                if (r.alive) {
+                    r.draw();
+                } else {
+                    rockets.splice(i, 1);
+                }
+            }
+
+            // Update & Draw Explosion Particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.update();
+                if (p.alpha > 0) {
+                    p.draw();
+                } else {
+                    particles.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animateSimulator);
+        }
+
+        // Initialize Animation Frame on load
+        window.onload = function() {
+            animateSimulator();
+            // Fire an initial welcome rocket automatically after loading
+            setTimeout(launchRandomFirework, 800);
+        }
+    </script>
+</body>
+</html>
+
+```
